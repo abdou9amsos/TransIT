@@ -1,3 +1,56 @@
+<div align="center">
+
+# Transit DZ
+
+**Collecte, lecture et contrôle des documents de transit pour les transitaires algériens**
+
+![Node.js](https://img.shields.io/badge/Node.js-26-4c1d95?style=flat-square&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-5-4f46e5?style=flat-square&logo=express&logoColor=white)
+![OCR](https://img.shields.io/badge/OCR-Tesseract.js-6d28d9?style=flat-square)
+![Statut](https://img.shields.io/badge/statut-prototype-7c3aed?style=flat-square)
+
+</div>
+
+> Fork de [IDRIHOUSSAM777/TRANSIT_IT](https://github.com/IDRIHOUSSAM777/TRANSIT_IT). Projet créé par houssam idri et IAkrxm.
+
+## Aperçu
+
+Transit DZ réunit les pièces d’un dossier d’import ou d’export, les lit et les compare entre elles. L’application signale les écarts ; le transitaire garde la décision finale.
+
+- **Collecte** : liens de dépôt révocables et scan par QR code depuis un téléphone.
+- **Lecture** : extraction du texte des PDF et OCR local des scans.
+- **Contrôle** : colis, poids, montants, conteneurs et VIN comparés entre les pièces, avec un indice de risque sur 100.
+- **Suivi** : étapes, transport et douane mis à jour par le bureau.
+
+## Démarrage rapide
+
+Avec Node.js 26 :
+
+```bash
+git clone https://github.com/abdou9amsos/TRANSIT_IT.git
+cd TRANSIT_IT
+npm ci
+npm start
+```
+
+Ouvrir http://localhost:3847 et saisir le code bureau affiché dans le terminal. Sous Windows, si Git affiche « Filename too long », cloner avec `git clone -c core.longpaths=true`.
+
+## Organisation du code
+
+| Fichier | Rôle |
+|---|---|
+| `server.js` | Serveur Express, accès, dépôts et export ZIP |
+| `intelligence.js`, `layout.js` | OCR et extraction des champs |
+| `bureau.js`, `match.js`, `goods.js` | Contrôles, rapprochement des noms et familles de marchandises |
+| `embed.js`, `models/` | Modèle multilingue local |
+| `Exemples/` | Documents fictifs pour la démonstration |
+
+Voir aussi [le référentiel métier](KNOWLEDGE.md), [le produit](PRODUCT.md), [le design](DESIGN.md) et [les changements](CHANGEMENTS.md).
+
+> **Prototype de démonstration.** Utiliser uniquement des documents fictifs.
+
+---
+
 # Transit DZ • Analyse intelligente du dossier
 
 Depuis le tableau de bord, ouvrir **Analyse intelligente**. Depuis la fiche d’un dossier actif, le même bouton ajoute des pièces ou relit les originaux déjà présents. La lecture et les contrôles sont locaux. Le code bureau est affiché par le lanceur.
