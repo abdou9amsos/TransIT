@@ -27,8 +27,8 @@ Transit DZ réunit les pièces d’un dossier d’import ou d’export, les lit 
 Avec Node.js 26 :
 
 ```bash
-git clone https://github.com/abdou9amsos/TRANSIT_IT.git
-cd TRANSIT_IT
+git clone https://github.com/abdou9amsos/TransIT.git
+cd TransIT
 npm ci
 npm start
 ```
